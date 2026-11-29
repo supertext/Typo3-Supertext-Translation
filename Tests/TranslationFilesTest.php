@@ -177,6 +177,7 @@ $handle = fopen($big, 'wb');
 ftruncate($handle, TranslationFileGlue::MAX_UPLOAD_BYTES + 1);
 fclose($handle);
 $check('too large file', $throws(fn() => $glue->importFile($big, false)), TranslationFileGlueError::TOO_LARGE);
+// nosemgrep: unlink-use -- test cleanup of its own temporary file
 unlink($big);
 $check('too large content', $throws(fn() => $glue->import(str_repeat(' ', TranslationFileGlue::MAX_UPLOAD_BYTES + 1), false)), TranslationFileGlueError::TOO_LARGE);
 

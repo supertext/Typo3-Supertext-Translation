@@ -68,6 +68,7 @@ await page.waitForTimeout(1200);
 const dialogBox = (titlePattern = '^Localize: ') =>
   page.evaluate((pattern) => {
     const walk = (root) => [...root.querySelectorAll('*')].flatMap((el) => [el, ...(el.shadowRoot ? walk(el.shadowRoot) : [])]);
+    // nosemgrep: detect-non-literal-regexp -- screenshot script; the patterns are its own constants
     const title = walk(document).find((el) => el.childElementCount === 0 && new RegExp(pattern).test(el.textContent.trim()));
     let el = title;
     while (el) {

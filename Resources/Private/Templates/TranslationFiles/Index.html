@@ -75,6 +75,7 @@
                 <div class="card-header"><h2 class="card-title h3 mb-0">{labels.import}</h2></div>
                 <div class="card-body">
                     <p>{labels.importHint}</p>
+                    <!-- nosemgrep: django-no-csrf-token -- TYPO3 Fluid, not Django: actionUri is a backend module URL with TYPO3's route token -->
                     <form action="{actionUri}" method="post" enctype="multipart/form-data">
                         <input type="hidden" name="action" value="import" />
                         <input type="hidden" name="id" value="{pageId}" />
@@ -99,6 +100,7 @@
             <div class="card-header"><h2 class="card-title h3 mb-0">{labels.support}</h2></div>
             <div class="card-body">
                 <p>{labels.configHint}</p>
+                <!-- nosemgrep: django-no-csrf-token -- TYPO3 Fluid, not Django: actionUri is a backend module URL with TYPO3's route token -->
                 <form action="{actionUri}" method="post">
                     <input type="hidden" name="action" value="sendConfiguration" />
                     <input type="hidden" name="id" value="{pageId}" />

@@ -74,6 +74,7 @@ jobs:
           # TYPO3's password policy: upper- and lower-case letters, a number and a special character.
           for v in DEMO_ADMIN_PASSWORD DEMO_EDITOR_PASSWORD; do
             value="St-$(openssl rand -hex 12)-X9"
+            # nosemgrep: unsafe-add-mask-workflow-command -- a random value made for this run only, masked so it stays out of the log
             echo "::add-mask::$value"
             echo "$v=$value" >> "$GITHUB_ENV"
           done

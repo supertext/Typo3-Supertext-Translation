@@ -82,6 +82,7 @@ $remove = static function (string $path) use (&$remove): void {
         }
         rmdir($path);
     } elseif (file_exists($path)) {
+        // nosemgrep: unlink-use -- test cleanup of its own temporary files
         unlink($path);
     }
 };
