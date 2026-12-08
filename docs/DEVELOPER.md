@@ -64,12 +64,12 @@ The extension talks to Supertext through the official **Supertext SDK for PHP** 
 
 ## Supertext Plugin Health
 
-[Supertext Plugin Health](https://github.com/Supertext/Commando-Center-Supertext-Translation/tree/main/plugin-health) (MIT, no dependencies) is the plugin side of the Supertext Commando Center: version reports, the API key check result they carry and the ping answer. It lives in the Commando Center's repository (`plugin-health/`) and doesn't need the SDK: `Reporting\Reporting` passes it the SDK's key check (`CallableKeyChecker` over `Client::checkApiKey()` and `Protocol::apiKeyFingerprint()`) and `Supertext::SDK_VERSION`. Its `ReporterState` is the JSON the SDK 0.1–0.2 reporter stored, so sites keep their registry state (no new `installed` report).
+[Supertext Plugin Health](https://github.com/Supertext/PluginHealth-Supertext-Translation/tree/main/plugin-health) (MIT, no dependencies) is the plugin side of the Supertext Commando Center: version reports, the API key check result they carry and the ping answer. It lives in the Commando Center's repository (`plugin-health/`) and doesn't need the SDK: `Reporting\Reporting` passes it the SDK's key check (`CallableKeyChecker` over `Client::checkApiKey()` and `Protocol::apiKeyFingerprint()`) and `Supertext::SDK_VERSION`. Its `ReporterState` is the JSON the SDK 0.1–0.2 reporter stored, so sites keep their registry state (no new `installed` report).
 
 **Bundled copy:** `lib/supertext-plugin-health/` (sources, `LICENSE`, `COMMIT`, `VERSION`, a short README), namespace changed from `Supertext\PluginHealth` to `Supertext\Typo3Translation\PluginHealth`, autoloaded by the extension's `composer.json` like the SDK; PHPStan analyses `Classes/` only.
 
-- Update it with `scripts/vendor-plugin-health.sh [commit-or-branch]`, e.g. `scripts/vendor-plugin-health.sh plugin-health-v0.4.0` (default `main`; `PLUGIN_HEALTH_DIR=<clone>` uses a local clone of Commando-Center-Supertext-Translation), run the tests, and commit with a CHANGELOG entry.
-- Never edit the copy: fix it in Commando-Center-Supertext-Translation → `plugin-health/`, then re-run the script.
+- Update it with `scripts/vendor-plugin-health.sh [commit-or-branch]`, e.g. `scripts/vendor-plugin-health.sh plugin-health-v0.4.0` (default `main`; `PLUGIN_HEALTH_DIR=<clone>` uses a local clone of PluginHealth-Supertext-Translation), run the tests, and commit with a CHANGELOG entry.
+- Never edit the copy: fix it in PluginHealth-Supertext-Translation → `plugin-health/`, then re-run the script.
 
 The protocol, shared with the WordPress plugin and every other Supertext CMS plugin:
 
@@ -114,7 +114,7 @@ The mapping lives in the site configuration (`config/sites/<site>/config.yaml`, 
 
 ## Version reports, API key check and ping (Commando Center)
 
-Protocol: Commando-Center-Supertext-Translation → `docs/DEVELOPER.md` → *Report protocol*; implemented by Supertext Plugin Health's `InstallationReporter` (`reportsEnabled()`, `pingResponse()`, `ReporterState`) with the SDK's `checkApiKey()` as key check (see *Supertext Plugin Health*). The extension only decides when to call it and where to keep the state.
+Protocol: PluginHealth-Supertext-Translation → `docs/DEVELOPER.md` → *Report protocol*; implemented by Supertext Plugin Health's `InstallationReporter` (`reportsEnabled()`, `pingResponse()`, `ReporterState`) with the SDK's `checkApiKey()` as key check (see *Supertext Plugin Health*). The extension only decides when to call it and where to keep the state.
 
 | When | Reporter call | Where |
 | --- | --- | --- |

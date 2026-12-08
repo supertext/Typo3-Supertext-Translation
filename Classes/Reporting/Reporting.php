@@ -17,7 +17,7 @@ use Supertext\Typo3Translation\Sdk\V1\Protocol;
 
 /**
  * The extension's side of the Supertext Commando Center (version reports, the automatic
- * API key check and the ping endpoint; Commando-Center-Supertext-Translation ->
+ * API key check and the ping endpoint; PluginHealth-Supertext-Translation ->
  * docs/DEVELOPER.md -> Report protocol). The protocol is Supertext Plugin Health's
  * InstallationReporter (bundled in lib/supertext-plugin-health), the key check is the SDK's
  * Client::checkApiKey(); this class only wires them together, picks the action and keeps the
