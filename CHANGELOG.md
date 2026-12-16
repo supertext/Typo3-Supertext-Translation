@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Added: tested with PHP 8.6 (CI runs the tests on PHP 8.2 to 8.6).
+- Security: the demo runs TYPO3 14.3.14, which fixes several TYPO3 vulnerabilities (TYPO3-CORE-SA-2026-037, -040 and -042); update your own TYPO3 too.
 
 ## 1.1.0 — 2026-11-26
 
