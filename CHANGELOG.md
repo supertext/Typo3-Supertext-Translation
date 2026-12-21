@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Changed: version reports and the ping answer name the plugin by its slug, `typo3-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Typo3-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
 - Added: tested with PHP 8.6 (CI runs the tests on PHP 8.2 to 8.6).
 - Security: the demo runs TYPO3 14.3.14, which fixes several TYPO3 vulnerabilities (TYPO3-CORE-SA-2026-037, -040 and -042); update your own TYPO3 too.
 

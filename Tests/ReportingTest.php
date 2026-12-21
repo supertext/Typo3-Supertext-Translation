@@ -131,7 +131,7 @@ $check('first run: event', $result?->event, 'installed');
 $check('first run: sent', $result?->sent, true);
 $check('first run: key checked once', $transport->keyChecks(), 1);
 $check('first run: key ok', $result?->check?->status, KeyCheck::OK);
-$check('first run: plugin name', $reports[0]['plugin'] ?? null, ['name' => 'Typo3-Supertext-Translation', 'version' => '0.1.0']);
+$check('first run: plugin name', $reports[0]['plugin'] ?? null, ['name' => 'typo3-supertext-translation', 'version' => '0.1.0']);
 $check('first run: system', $reports[0]['system'] ?? null, ['name' => 'TYPO3', 'version' => '14.3.9']);
 $check('first run: site url', $reports[0]['site_url'] ?? null, 'https://www.example.ch');
 $check('first run: callback', $reports[0]['callback'] ?? null, ['url' => 'https://www.example.ch/supertext/ping']);
@@ -266,7 +266,7 @@ $check('send configuration off: nothing sent', $transport->reports(), []);
 // 11. Ping answers (Plugin Health's pingResponse).
 $ping = Reporting::ping('abcdefghijklmnop1234', true);
 $check('ping ok: status', $ping->status, 200);
-$check('ping ok: body', $ping->body, '{"ok":true,"plugin":"Typo3-Supertext-Translation","challenge":"abcdefghijklmnop1234"}');
+$check('ping ok: body', $ping->body, '{"ok":true,"plugin":"typo3-supertext-translation","challenge":"abcdefghijklmnop1234"}');
 $check('ping ok: no-store', $ping->headers['Cache-Control'] ?? null, 'no-store');
 $check('ping bad challenge', Reporting::ping('<script>', true)->status, 400);
 $check('ping missing challenge', Reporting::ping(null, true)->status, 400);
@@ -309,7 +309,7 @@ $pingRequest = (new ServerRequest('https://www.example.ch/supertext/ping?challen
 $response = $middleware->process($pingRequest, $next);
 $check('middleware: 200', $response->getStatusCode(), 200);
 $check('middleware: content type', $response->getHeaderLine('Content-Type'), 'application/json');
-$check('middleware: body', (string)$response->getBody(), '{"ok":true,"plugin":"Typo3-Supertext-Translation","challenge":"abcdefghijklmnop1234"}');
+$check('middleware: body', (string)$response->getBody(), '{"ok":true,"plugin":"typo3-supertext-translation","challenge":"abcdefghijklmnop1234"}');
 $check('middleware: not passed on', $next->called, false);
 $response = $middleware->process(new ServerRequest('https://www.example.ch/some/page', 'GET'), $next);
 $check('middleware: other paths pass', $response->getStatusCode(), 418);

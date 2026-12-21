@@ -35,6 +35,8 @@ final class Reporting
 {
     /** The GitHub repository name, sent as plugin.name and in the ping answer. */
     public const PLUGIN_NAME = 'Typo3-Supertext-Translation';
+    /** The plugin's slug for Supertext Plugin Health: its GitHub repository name in lower case (integrations-demo-assets → DEMOS.md). */
+    public const PLUGIN_SLUG = 'typo3-supertext-translation';
     public const SYSTEM_NAME = 'TYPO3';
     /** Path of the ping endpoint below the installation's root URL (PingMiddleware). */
     public const PING_PATH = 'supertext/ping';
@@ -66,7 +68,7 @@ final class Reporting
 
     public static function ping(?string $challenge, bool $enabled): PingResponse
     {
-        return InstallationReporter::pingResponse($challenge, self::PLUGIN_NAME, $enabled);
+        return InstallationReporter::pingResponse($challenge, self::PLUGIN_SLUG, $enabled);
     }
 
     /** @param (callable(): list<array{code: string, supertext: ?string}>)|null $languages the language mapping (sendConfiguration only) */
@@ -77,7 +79,7 @@ final class Reporting
             // Without a site URL there is nothing to report; the key is still checked.
             enabled: $installation->reportsEnabled && $siteUrl !== null && $siteUrl !== '',
             siteUrl: $siteUrl ?? '',
-            pluginName: self::PLUGIN_NAME,
+            pluginName: self::PLUGIN_SLUG,
             pluginVersion: $installation->pluginVersion,
             systemName: self::SYSTEM_NAME,
             keyChecker: new CallableKeyChecker(
