@@ -4,6 +4,8 @@
 
 - Changed: version reports and the ping answer name the plugin by its slug, `typo3-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Typo3-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
 - Added: tested with PHP 8.6 (CI runs the tests on PHP 8.2 to 8.6).
+- Fixed: *Import translation* accepts a link or image address (`href`, `src`, …) that is exactly the same as in the current source, such as a TYPO3 `t3://page?uid=…` link. Before, such a segment could come back as invalid markup and was not written back (bundled Supertext SDK 0.7.0 → 0.8.3; the rest of the update adds the SDK's platform API classes, which the extension doesn't use yet).
+- Changed: the demo runs on the latest `php:8.6-apache` image and the latest TYPO3 14.3 dependencies (Symfony 7.4.27, Guzzle 8.8.1); the docs scripts and E2E tests use Playwright 1.66.1, the security scan Semgrep 1.190.0.
 - Security: the demo runs TYPO3 14.3.14, which fixes several TYPO3 vulnerabilities (TYPO3-CORE-SA-2026-037, -040 and -042); update your own TYPO3 too.
 
 ## 1.1.0 — 2026-11-26
